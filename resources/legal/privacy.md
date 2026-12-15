@@ -31,6 +31,7 @@ Cada vez que alguien abre un link corto registramos la fecha y la hora, el domin
 
 - Para crear tus links, redirigir a quien los abre y mostrarte sus estadísticas.
 - Para administrar tu cuenta: iniciar sesión, aprobarla y avisarte por email cuando cambia su estado, y para los emails de verificación y de recuperación de contraseña.
+- Para saber cuánto se usa Zep: cuántos links creó cada cuenta y cuántos clics recibieron.
 - Para cuidar el servicio: limitar el abuso y desactivar links que se usen para engañar o dañar a otros.
 
 **No vendemos tus datos, no los usamos para publicidad y no armamos perfiles tuyos.**
@@ -40,7 +41,7 @@ Cada vez que alguien abre un link corto registramos la fecha y la hora, el domin
 - **Hostinger**, el proveedor de hosting: ahí están el servidor, la base de datos y el envío de emails.
 - **Google**, solo si elegís entrar con Google: Google sabe que iniciaste sesión en Zep.
 - **Cualquiera que tenga un link corto tuyo** puede llegar a su destino, porque para eso existe. Un link corto no es privado: no acortes URLs que no quieras que vea quien reciba el link.
-- La persona que administra Zep puede ver los datos de tu cuenta y tus links para aprobar cuentas y frenar abusos.
+- La persona que administra Zep puede ver los datos de tu cuenta y tus links para aprobar cuentas y frenar abusos, y las estadísticas de uso: los links que creó cada cuenta y los clics que recibió cada link.
 
 ## Cuánto tiempo los guardamos
 

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
@@ -84,6 +85,16 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function links(): HasMany
     {
         return $this->hasMany(Link::class);
+    }
+
+    /**
+     * Los clics que recibieron sus links (sin contar los links eliminados).
+     *
+     * @return HasManyThrough<LinkClick, Link, $this>
+     */
+    public function clicks(): HasManyThrough
+    {
+        return $this->hasManyThrough(LinkClick::class, Link::class);
     }
 
     /**

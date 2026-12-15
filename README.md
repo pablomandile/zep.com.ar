@@ -15,6 +15,7 @@
 - **El código más corto posible.** Los códigos son aleatorios y arrancan en 3 caracteres (unas 185 mil combinaciones). Cuando ese espacio se llena, pasan a 4, 5 y así. No son secuenciales, así que nadie puede recorrer los links uno por uno, y no usan caracteres ambiguos (`0 O 1 l I`).
 - **Alias personalizados.** Por ejemplo `zep.com.ar/promo`, con letras, números, `-` y `_`.
 - **Estadísticas de clics.** Clics por día, visitantes únicos, de dónde vienen, dispositivos, navegadores, sistemas operativos y países. Los bots y las vistas previas de WhatsApp, Slack y otras apps no se cuentan.
+- **Estadísticas de uso para el admin.** Clics por día de toda la app, y cuántos clics recibe cada link y cada usuario, por período.
 - **Código QR.** Se genera en el navegador y se descarga en PNG o SVG.
 - **Vencimiento y desactivación.** Un link vencido o desactivado responde con una página de "no disponible" (HTTP 410).
 - **API REST privada**, para acortar desde otras apps. Solo el admin crea tokens y solo sus tokens funcionan.
@@ -52,7 +53,7 @@ zep.com.ar/{code}  →  RedirectController  →  302 al destino  (+ registro del
 | Generador de códigos      | [`app/Services/ShortCodeGenerator.php`](app/Services/ShortCodeGenerator.php)                                                        |
 | Crear un link (web y API) | [`app/Actions/CreateShortLink.php`](app/Actions/CreateShortLink.php) + [`StoreLinkRequest`](app/Http/Requests/StoreLinkRequest.php) |
 | Redirección y clics       | [`RedirectController`](app/Http/Controllers/RedirectController.php) + [`ClickRecorder`](app/Services/ClickRecorder.php)             |
-| Estadísticas              | [`app/Services/LinkStats.php`](app/Services/LinkStats.php)                                                                          |
+| Estadísticas              | [`LinkStats`](app/Services/LinkStats.php) (por link) + [`AppStats`](app/Services/AppStats.php) (toda la app)                        |
 | Aprobación de cuentas     | [`EnsureUserIsApproved`](app/Http/Middleware/EnsureUserIsApproved.php), [`OnboardNewUser`](app/Actions/OnboardNewUser.php)          |
 | Login con Google          | [`GoogleController`](app/Http/Controllers/Auth/GoogleController.php)                                                                |
 | Términos y privacidad     | [`resources/legal/`](resources/legal) + [`EnsureTermsAccepted`](app/Http/Middleware/EnsureTermsAccepted.php)                        |

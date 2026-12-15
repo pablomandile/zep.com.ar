@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { ArrowLeft, ExternalLink } from '@lucide/vue';
+import { computed } from 'vue';
 import BreakdownList from '@/components/links/BreakdownList.vue';
 import ClicksChart from '@/components/links/ClicksChart.vue';
 import CopyButton from '@/components/links/CopyButton.vue';
 import EditLinkDialog from '@/components/links/EditLinkDialog.vue';
 import LinkStatusBadge from '@/components/links/LinkStatusBadge.vue';
 import QrDialog from '@/components/links/QrDialog.vue';
+import { index as adminStats } from '@/routes/admin/stats';
 import { index, show } from '@/routes/links';
 import type { LinkStats, ShortLink } from '@/types';
 
@@ -24,6 +26,14 @@ defineOptions({
         ],
     },
 });
+
+// Un link ajeno solo lo ve el admin, que llega desde las estadísticas de la app.
+const page = usePage();
+const back = computed(() =>
+    props.link.user_id === page.props.auth.user.id
+        ? { title: 'Mis enlaces', href: index() }
+        : { title: 'Estadísticas de la app', href: adminStats() },
+);
 
 const ranges = [
     { value: 7, label: '7 días' },
@@ -71,10 +81,10 @@ function displayUrl(url: string) {
 
     <div class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6">
         <Link
-            :href="index()"
+            :href="back.href"
             class="inline-flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
-            <ArrowLeft class="size-4" /> Mis enlaces
+            <ArrowLeft class="size-4" /> {{ back.title }}
         </Link>
 
         <header class="rounded-2xl border bg-card p-4 md:p-6">

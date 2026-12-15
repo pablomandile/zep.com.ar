@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Link;
+use App\Services\ClickRecorder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Tests\TestCase;
 
 class RedirectTest extends TestCase
@@ -29,6 +31,22 @@ class RedirectTest extends TestCase
         $this->assertSame('google.com', $click->referer_host);
         $this->assertSame('desktop', $click->device);
         $this->assertSame('Chrome', $click->browser);
+    }
+
+    public function test_simultaneous_clicks_are_all_counted()
+    {
+        $link = Link::factory()->create();
+        $request = Request::create('/'.$link->code, 'GET', server: ['HTTP_USER_AGENT' => self::BROWSER]);
+
+        // Dos pedidos que leyeron el link antes de que el otro sumara su clic.
+        $first = Link::findOrFail($link->id);
+        $second = Link::findOrFail($link->id);
+
+        app(ClickRecorder::class)->record($first, $request);
+        app(ClickRecorder::class)->record($second, $request);
+
+        $this->assertSame(2, $link->clicks()->count());
+        $this->assertSame(2, $link->refresh()->clicks_count);
     }
 
     public function test_bots_and_link_previews_are_not_counted()

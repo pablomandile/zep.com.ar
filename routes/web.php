@@ -44,6 +44,8 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
     Route::delete('links/{link}', [LinkController::class, 'destroy'])->name('links.destroy');
 
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('stats', [Admin\StatsController::class, 'index'])->name('stats.index');
+
         Route::get('users', [Admin\UserController::class, 'index'])->name('users.index');
         Route::post('users/{user}/approve', [Admin\UserController::class, 'approve'])->name('users.approve');
         Route::post('users/{user}/reject', [Admin\UserController::class, 'reject'])->name('users.reject');

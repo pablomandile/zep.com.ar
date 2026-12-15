@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Link;
 use App\Models\LinkClick;
+use App\Services\Concerns\CountsClicksPerDay;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +12,8 @@ use stdClass;
 
 class LinkStats
 {
+    use CountsClicksPerDay;
+
     /**
      * Resumen de clics de un link entre dos fechas (por defecto, los últimos 30 días).
      *
@@ -23,17 +26,6 @@ class LinkStats
 
         $base = $link->clicks()->whereBetween('clicked_at', [$from, $to]);
 
-        $perDay = (clone $base)
-            ->selectRaw('DATE(clicked_at) as day, COUNT(*) as total')
-            ->groupBy('day')
-            ->pluck('total', 'day');
-
-        $days = [];
-        for ($d = $from->copy(); $d->lte($to); $d = $d->addDay()) {
-            $key = $d->toDateString();
-            $days[] = ['date' => $key, 'clicks' => (int) ($perDay[$key] ?? 0)];
-        }
-
         return [
             'from' => $from->toDateString(),
             'to' => $to->toDateString(),
@@ -41,7 +33,7 @@ class LinkStats
             'period_clicks' => (clone $base)->count(),
             'unique_visitors' => (clone $base)->distinct()->count('ip_hash'),
             'last_clicked_at' => $link->last_clicked_at?->toIso8601String(),
-            'per_day' => $days,
+            'per_day' => $this->clicksPerDay((clone $base)->toBase(), $from, $to),
             'referers' => $this->top(clone $base, 'referer_host', 'Directo'),
             'devices' => $this->top(clone $base, 'device', 'Desconocido'),
             'browsers' => $this->top(clone $base, 'browser', 'Desconocido'),

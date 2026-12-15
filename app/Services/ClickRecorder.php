@@ -38,8 +38,8 @@ class ClickRecorder
             'ip_hash' => $request->ip() ? hash('sha256', config('app.key').$request->ip()) : null,
         ]);
 
-        $link->newQuery()->whereKey($link->id)->update([
-            'clicks_count' => $link->clicks_count + 1,
+        // La suma la hace la base: sumando en PHP, dos clics simultáneos contaban como uno.
+        $link->newQuery()->whereKey($link->id)->increment('clicks_count', 1, [
             'last_clicked_at' => now(),
         ]);
     }

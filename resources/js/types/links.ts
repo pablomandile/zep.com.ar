@@ -41,3 +41,39 @@ export type LinkStats = {
     os: StatRow[];
     countries: StatRow[];
 };
+
+export type AppStatsSummary = {
+    period_clicks: number;
+    total_clicks: number;
+    unique_visitors: number;
+    links: number;
+    new_links: number;
+    users: number;
+    new_users: number;
+    pending_users: number;
+    per_day: { date: string; clicks: number }[];
+};
+
+export type LinkUsage = ShortLink & {
+    period_clicks: number;
+    user: { id: number; name: string; email: string };
+};
+
+export type UserUsage = {
+    id: number;
+    name: string;
+    email: string;
+    links_count: number;
+    clicked_links_count: number;
+    period_clicks: number;
+    /** null si nunca creó un link. */
+    total_clicks: number | null;
+    last_link_at: string | null;
+};
+
+export type StatsFilters = {
+    days: number;
+    tab: 'links' | 'users';
+    sort: 'period' | 'total' | 'recent';
+    search: string;
+};
